@@ -1,41 +1,215 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111827"><title>Bet Progression Tracker</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>Bet Progression Tracker</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--line:#2d3a56;--text:#f3f6fc;--muted:#aab6ca;--accent:#8ab4ff;--green:#40d6a0;--red:#ff7d87}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#111a2d,#0b1020 340px);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;padding:20px 12px 36px}.wrap{max-width:780px;margin:auto}header{margin:4px 0 20px}h1{font-size:clamp(25px,6vw,34px);line-height:1.12;margin:0 0 7px}.sub,.hint,.notice{color:var(--muted)}.card{background:rgba(21,29,49,.97);border:1px solid var(--line);border-radius:17px;padding:17px;margin:14px 0;box-shadow:0 12px 30px #0002}.section-title{font-size:17px;font-weight:700;margin:0 0 13px}.grid,.stats,.mode-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field label{display:block;color:var(--muted);font-size:13px;margin:0 0 6px}.field input{width:100%;background:#0d1527;border:1px solid #3a4968;border-radius:11px;padding:13px 12px;color:var(--text);font:inherit;font-size:17px}.field input:disabled{opacity:.65}.mode-choice label{border:1px solid #405170;background:#0d1527;border-radius:12px;padding:12px;cursor:pointer}.mode-choice input{accent-color:var(--accent);margin-right:7px}.mode-choice strong,.mode-choice small{display:block}.mode-choice small{color:var(--muted);font-size:12px;margin:4px 0 0}.hint{font-size:12px;margin:8px 0 0}.btn{border:0;border-radius:11px;padding:12px 15px;font:700 15px system-ui;cursor:pointer;min-height:44px}.btn:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--accent);color:#071326}.secondary{background:#2a3854;color:var(--text);border:1px solid #405170}.success{background:#174b40;color:#a9ffdf;border:1px solid #287a65}.danger{background:#512b37;color:#ffd3d7;border:1px solid #854653}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{background:#0d1527;border:1px solid var(--line);border-radius:11px;padding:11px}.stat small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.stat strong{font-size:clamp(17px,4vw,22px);font-variant-numeric:tabular-nums}.step-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.pill{font-size:12px;border-radius:99px;padding:5px 9px;background:#243653;color:#c8dcff}.bet-block{border:1px solid var(--line);background:#101a2d;border-radius:13px;padding:13px;margin-top:13px}.bet-block h3{font-size:15px;margin:0 0 10px}.calc{background:#0d1527;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:11px}.calc-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;color:var(--muted);font-size:14px}.calc-row strong{color:var(--text);font-variant-numeric:tabular-nums;text-align:right}.calc-row.total{border-top:1px solid var(--line);margin-top:5px;padding-top:9px}.green{color:var(--green)!important}.red{color:var(--red)!important}.outcome-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.notice{font-size:13px;margin:12px 0 0}.hidden{display:none!important}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px;font-size:13px}th,td{text-align:right;padding:9px 7px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:11px}.status{font-weight:700}.won{color:var(--green)}.lost{color:var(--red)}.empty{color:var(--muted);font-size:14px}.foot{color:#8492aa;font-size:12px;text-align:center;margin:20px 0 0}.modal-back{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:18px;z-index:5}.modal{width:min(100%,420px);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}.modal p{color:var(--muted)}@media(max-width:520px){.grid,.mode-choice{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.card{padding:14px}.actions .btn{flex:1}}
-</style></head><body><main class="wrap">
-<header><h1>Bet Progression Tracker</h1><p class="sub">Six steps · variable odds · automatic stake and exposure calculations</p></header>
-<section class="card" id="setupCard"><h2 class="section-title">Start a new progression</h2><p class="hint">Choose how each step is structured.</p><div class="mode-choice"><label><input type="radio" name="mode" value="simple" checked><strong>Simple</strong><small>One bet per step, one target profit.</small></label><label><input type="radio" name="mode" value="double"><strong>Double</strong><small>Initial bet plus an additional intermediate bet.</small></label></div><div style="height:13px"></div><div class="grid"><div class="field"><label for="target1">Interval 1 target profit</label><input id="target1" value="10" inputmode="decimal"></div><div class="field hidden" id="target2Wrap"><label for="target2">Interval 2 additional target</label><input id="target2" value="10" inputmode="decimal"></div></div><p class="hint" id="setupHint">Simple mode targets this net profit after recovering previous progression losses.</p><div class="actions"><button class="btn primary" id="start">Start progression</button></div></section>
-<section class="card hidden" id="active"><div class="step-head"><h2 class="section-title" id="stepTitle" style="margin:0">Step 1 of 6</h2><span class="pill" id="modePill"></span></div><div class="stats"><div class="stat"><small>Combined target profit</small><strong id="targetStat">10.00</strong></div><div class="stat"><small>Previous losses</small><strong id="lossStat">0.00</strong></div><div class="stat"><small>Total stake exposure</small><strong id="exposureStat">0.00</strong></div></div>
-<div id="simplePanel" class="bet-block"><h3>Bet for this step</h3><div class="field"><label for="odds">Available odds</label><input id="odds" placeholder="Enter available odds" inputmode="decimal" autocomplete="off"></div><div class="calc"><div class="calc-row"><span>Required stake</span><strong id="stake">—</strong></div><div class="calc-row"><span>Profit if won</span><strong id="gross">—</strong></div><div class="calc-row total"><span>Net progression profit if won</span><strong id="net">—</strong></div></div><div class="actions"><button class="btn primary" id="makeSimple" disabled>Make bet</button></div></div>
-<div id="doublePanel" class="hidden"><div class="bet-block"><h3>Interval 1 — initial bet</h3><div class="field"><label for="odds1">Initial odds</label><input id="odds1" placeholder="Enter initial odds" inputmode="decimal" autocomplete="off"></div><div class="calc"><div class="calc-row"><span>Required stake</span><strong id="stake1">—</strong></div><div class="calc-row"><span>Profit if won</span><strong id="gross1">—</strong></div><div class="calc-row total"><span>Interval 1 net target</span><strong id="net1">—</strong></div></div><div class="actions"><button class="btn primary" id="makeFirst" disabled>Make initial bet</button></div></div>
-<div class="bet-block"><h3>Interval 2 — intermediate bet</h3><div class="field"><label for="odds2">Later / increased odds</label><input id="odds2" placeholder="Enter intermediate odds" inputmode="decimal" autocomplete="off"></div><div class="calc"><div class="calc-row"><span>Additional stake</span><strong id="stake2">—</strong></div><div class="calc-row"><span>Additional profit if won</span><strong id="gross2">—</strong></div><div class="calc-row total"><span>Combined net progression profit</span><strong id="net2">—</strong></div></div><div class="actions"><button class="btn primary" id="makeSecond" disabled>Make intermediate bet</button></div></div></div>
-<p class="notice" id="notice"></p><div class="outcome-buttons"><button class="btn danger" id="lost" disabled>Mark as lost</button><button class="btn success" id="won" disabled>Mark as won</button></div></section>
-<section class="card hidden" id="complete"><h2 class="section-title" id="completeTitle">Progression complete</h2><p id="completeText"></p><div class="actions"><button class="btn primary" id="restart">Start new progression</button></div></section>
-<section class="card"><div class="step-head"><h2 class="section-title" style="margin:0">Bet history</h2><span class="pill" id="count">0 / 6 steps</span></div><div class="table-wrap" id="history"><p class="empty">Your bets will appear here once a progression starts.</p></div></section>
-<div class="actions"><button class="btn secondary hidden" id="abandon">Abandon progression</button><button class="btn secondary hidden" id="clear">Clear saved data</button></div><p class="foot">For tracking only. This tool does not place bets or guarantee outcomes. Bet only what you can afford to lose.</p></main>
-<div class="modal-back hidden" id="modal" role="dialog" aria-modal="true"><div class="modal"><h2>Abandon this progression?</h2><p>The current progression and its history will be cleared from this device.</p><div class="actions"><button class="btn secondary" id="cancel">Cancel</button><button class="btn danger" id="confirm">Abandon</button></div></div></div>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--line:#2d3a56;--text:#f3f6fc;--muted:#aab6ca;--accent:#8ab4ff;--green:#40d6a0;--red:#ff7d87}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#111a2d 0,#0b1020 340px);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;padding:20px 13px 36px}.wrap{max-width:780px;margin:auto}h1{font-size:clamp(25px,6vw,34px);line-height:1.12;margin:4px 0 7px}.sub{color:var(--muted);margin:0 0 20px}.card{background:rgba(21,29,49,.97);border:1px solid var(--line);border-radius:17px;padding:17px;margin:14px 0;box-shadow:0 12px 30px #0002}.title{font-size:17px;font-weight:700;margin:0 0 13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field label{display:block;color:var(--muted);font-size:13px;margin:0 0 6px}.field input{width:100%;background:#0d1527;border:1px solid #3a4968;border-radius:11px;padding:12px;color:var(--text);font:inherit;font-size:17px;outline:none}.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8ab4ff20}.field input:disabled{opacity:.7}.hint,.notice{font-size:12px;color:var(--muted);margin:8px 0 0}.btn{border:0;border-radius:11px;padding:11px 15px;font:700 14px system-ui;cursor:pointer;min-height:44px}.btn:disabled{opacity:.38;cursor:not-allowed}.primary{background:var(--accent);color:#071326}.secondary{background:#2a3854;color:var(--text);border:1px solid #405170}.success{background:#174b40;color:#a9ffdf;border:1px solid #287a65}.danger{background:#512b37;color:#ffd3d7;border:1px solid #854653}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.mode{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mode label{border:1px solid #405170;background:#0d1527;border-radius:12px;padding:12px;cursor:pointer}.mode input{accent-color:#8ab4ff;margin-right:6px}.mode strong,.mode small{display:block}.mode small{font-size:12px;color:var(--muted);margin-top:3px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.stat{background:#0d1527;border:1px solid var(--line);border-radius:11px;padding:11px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:clamp(17px,4vw,21px);font-variant-numeric:tabular-nums;margin-top:3px}.green{color:var(--green)}.red{color:var(--red)}.stephead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.pill{font-size:12px;border-radius:99px;padding:5px 9px;background:#243653;color:#c8dcff}.bet{border:1px solid var(--line);background:#101a2d;border-radius:13px;padding:13px;margin-top:12px}.bet h3{font-size:15px;margin:0 0 10px}.calc{background:#0d1527;border:1px solid var(--line);border-radius:11px;padding:11px;margin-top:11px}.calcrow{display:flex;justify-content:space-between;gap:10px;padding:4px 0;color:var(--muted);font-size:13px}.calcrow strong{color:var(--text);font-variant-numeric:tabular-nums;text-align:right}.calcrow.total{border-top:1px solid var(--line);margin-top:5px;padding-top:9px;font-size:14px}.outcomes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.outcomes .btn{font-size:15px}.hidden{display:none!important}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px;font-size:13px}th,td{text-align:right;padding:9px 7px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:11px}.status{font-weight:700}.status.won{color:var(--green)}.status.lost{color:var(--red)}.empty{color:var(--muted);font-size:14px}.foot{color:#8492aa;font-size:12px;text-align:center;margin-top:18px}@media(max-width:520px){body{padding:16px 10px 28px}.card{padding:14px}.grid,.mode{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.actions .btn{flex:1}}
+</style>
+</head>
+<body><main class="wrap">
+<h1>Bet Progression Tracker</h1><p class="sub">Six steps · variable odds · automatic stake and exposure calculations</p>
+
+<section class="card" id="setup">
+<h2 class="title">Start a new progression</h2>
+<div class="mode">
+<label><input type="radio" name="mode" value="simple" checked><strong>Simple</strong><small>One progressive bet and one target.</small></label>
+<label><input type="radio" name="mode" value="double"><strong>Double</strong><small>Two independent progressive bets, settled together.</small></label>
+</div>
+<div style="height:12px"></div>
+<div class="grid">
+<div class="field"><label for="target1">Target profit — bet 1</label><input id="target1" inputmode="decimal" value="10"></div>
+<div class="field hidden" id="target2box"><label for="target2">Additional target — bet 2</label><input id="target2" inputmode="decimal" value="10"></div>
+</div>
+<p class="hint" id="setupHint">The target is net profit after recovering previous losses.</p>
+<div class="actions"><button class="btn primary" id="start">Start progression</button></div>
+</section>
+
+<section class="card hidden" id="active">
+<div class="stephead"><h2 class="title" id="stepTitle" style="margin:0">Step 1 of 6</h2><span class="pill" id="modePill">Simple</span></div>
+<div class="stats">
+<div class="stat"><small>Combined target</small><strong id="targetStat">10.00</strong></div>
+<div class="stat"><small>Accumulated losses</small><strong id="lossStat">0.00</strong></div>
+<div class="stat"><small>Total stake exposure</small><strong id="exposureStat">0.00</strong></div>
+</div>
+
+<div id="simplePanel" class="bet">
+<h3>Progressive bet</h3>
+<div class="field"><label for="simpleOdds">Available odds</label><input id="simpleOdds" inputmode="decimal" placeholder="e.g. 3,25"></div>
+<div class="calc"><div class="calcrow"><span>Required stake</span><strong id="simpleStake">—</strong></div><div class="calcrow"><span>Profit if won (before recovery)</span><strong id="simpleProfit">—</strong></div><div class="calcrow total"><span>Net progression profit if won</span><strong class="green" id="simpleNet">—</strong></div></div>
+<div class="actions"><button class="btn primary" id="makeSimple" disabled>Make bet</button></div>
+</div>
+
+<div id="doublePanel" class="hidden">
+<div class="bet">
+<h3>Progressive bet 1 — initial odds</h3>
+<div class="field"><label for="odds1">Odds for bet 1</label><input id="odds1" inputmode="decimal" placeholder="e.g. 3,10"></div>
+<div class="calc"><div class="calcrow"><span>Bet 1 accumulated losses</span><strong id="loss1">0.00</strong></div><div class="calcrow"><span>Required stake</span><strong id="stake1">—</strong></div><div class="calcrow"><span>Profit if won</span><strong id="profit1">—</strong></div><div class="calcrow total"><span>Net profit for bet 1</span><strong class="green" id="net1">—</strong></div></div>
+<div class="actions"><button class="btn primary" id="make1" disabled>Make bet 1</button></div>
+</div>
+<div class="bet">
+<h3>Progressive bet 2 — intermediate odds</h3>
+<div class="field"><label for="odds2">Odds for intermediate bet</label><input id="odds2" inputmode="decimal" placeholder="e.g. 3,40"></div>
+<div class="calc"><div class="calcrow"><span>Bet 2 accumulated losses</span><strong id="loss2">0.00</strong></div><div class="calcrow"><span>Required stake</span><strong id="stake2">—</strong></div><div class="calcrow"><span>Profit if won</span><strong id="profit2">—</strong></div><div class="calcrow total"><span>Net profit for bet 2</span><strong class="green" id="net2">—</strong></div></div>
+<div class="actions"><button class="btn primary" id="make2" disabled>Make intermediate bet</button></div>
+</div>
+<p class="notice">Each bet has its own six-step progression and its own loss recovery. Both bets advance together and share one Won/Lost result. Bet 2's target is additional to bet 1's target.</p>
+</div>
+<p class="notice" id="saveNotice">Enter odds and tap Make bet. Saved bets remain after refreshing this page.</p>
+<div class="outcomes"><button class="btn danger" id="lost" disabled>Mark as lost</button><button class="btn success" id="won" disabled>Mark as won</button></div>
+</section>
+
+<section class="card hidden" id="complete">
+<h2 class="title" id="completeTitle">Progression complete</h2><p id="completeText" style="color:var(--muted);margin:0"></p>
+<div class="actions"><button class="btn primary" id="new">Start new progression</button></div>
+</section>
+
+<section class="card"><div class="stephead"><h2 class="title" style="margin:0">Bet history</h2><span class="pill" id="historyCount">0 / 6 steps</span></div><div class="tablewrap" id="history"><p class="empty">Your bets will appear here once a progression starts.</p></div></section>
+<div class="actions"><button class="btn secondary hidden" id="abandon">Abandon progression</button><button class="btn secondary hidden" id="clear">Clear saved data</button></div>
+<p class="foot">Tracking tool only. It does not place bets or guarantee outcomes. A progression can accumulate substantial losses.</p>
+</main>
 <script>
 (()=>{
-const KEY='bet-progression-tracker-v1', $=id=>document.getElementById(id), money=n=>Number(n).toFixed(2), copy=o=>JSON.parse(JSON.stringify(o));let s=null;
-const amount=v=>{let x=String(v??'').trim().replace(',','.');if(!/^\d+(\.\d+)?$/.test(x))return null;let n=Number(x);return Number.isFinite(n)&&n>0?n:null}, odds=v=>{let n=amount(v);return n!==null&&n>1?n:null}, ceil=n=>Math.ceil((n-1e-10)*100)/100;
+const KEY='bet-progression-tracker-v3';
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toFixed(2);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const parse=v=>{let s=String(v??'').trim().replace(',','.');if(!/^\d+(\.\d+)?$/.test(s))return null;let n=Number(s);return Number.isFinite(n)&&n>0?n:null};
+const odds=v=>{let n=parse(v);return n!==null&&n>1?n:null};
+const ceilCent=n=>Math.ceil((n-1e-10)*100)/100;
+let s=null;
+
 function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
-function load(){try{let x=JSON.parse(localStorage.getItem(KEY)||'null');if(!x)return;if(!x.mode){x.mode='simple';x.target1=Number(x.target)||10;x.target2=0;x.history=(x.history||[]).map(r=>({step:r.step,bets:[{label:'Bet',odds:r.odds,stake:r.stake,profit:r.stake*(r.odds-1)}],result:r.result,net:r.net}));if(x.pending&&!x.pending.bet)x.pending={type:'simple',bet:{odds:x.pending.odds,stake:x.pending.stake,profit:x.pending.betProfit}};x.undo=null}if(x.mode==='simple'&&x.pending&&!x.pending.bet&&x.pending.odds!==undefined)x.pending={type:'simple',bet:{odds:x.pending.odds,stake:x.pending.stake,profit:x.pending.betProfit}};s=x}catch(e){s=null}}
-function start(){let mode=document.querySelector('[name=mode]:checked').value,t1=amount($('target1').value),t2=mode==='double'?amount($('target2').value):0;if(t1===null||mode==='double'&&t2===null){alert('Enter valid target profits greater than zero.');return}s={mode,target1:t1,target2:t2,step:1,losses:0,exposure:0,history:[],pending:null,status:'active',undo:null};save();render()}
-function calcSimple(){if(!s||s.status!=='active'||s.pending)return null;let o=odds($('odds').value);if(o===null)return null;let st=ceil((s.losses+s.target1)/(o-1)),p=st*(o-1);return{odds:o,stake:st,profit:p}}
-function calcFirst(){if(!s||s.mode!=='double'||s.status!=='active'||s.pending?.first)return null;let o=odds($('odds1').value);if(o===null)return null;let st=ceil((s.losses+s.target1)/(o-1)),p=st*(o-1);return{odds:o,stake:st,profit:p}}
-function calcSecond(){if(!s||s.mode!=='double'||s.status!=='active'||!s.pending?.first||s.pending.second)return null;let o=odds($('odds2').value);if(o===null)return null;let st=ceil(s.target2/(o-1)),p=st*(o-1);return{odds:o,stake:st,profit:p}}
-function makeSimple(){let c=calcSimple();if(!c)return;s.pending={type:'simple',bet:c};save();render()}
-function makeFirst(){let c=calcFirst();if(!c)return;s.pending={type:'double',first:c,second:null};save();render()}
-function makeSecond(){let c=calcSecond();if(!c)return;s.pending.second=c;save();render()}
-function pendingBets(){if(!s?.pending)return[];return s.pending.type==='simple'?[s.pending.bet]:[s.pending.first,...(s.pending.second?[s.pending.second]:[])].filter(Boolean)}
-function ready(){return !!s?.pending&&(s.pending.type==='simple'||!!s.pending.second)}
-function settle(result){if(!ready())return;let before=copy(s);let bets=pendingBets(),stake=bets.reduce((a,b)=>a+b.stake,0),profit=bets.reduce((a,b)=>a+b.profit,0),net=result==='won'?profit-s.losses:-(s.losses+stake);s.exposure+=stake;s.history.push({step:s.step,bets:bets.map((b,i)=>({label:s.mode==='double'?(i?'Intermediate':'Initial'):'Bet',odds:b.odds,stake:b.stake,profit:b.profit})),result,net});if(result==='lost'){s.losses+=stake;if(s.step===6){s.status='failed';s.finalProfit=-s.losses}else s.step++}else{s.status='won';s.finalProfit=net}s.pending=null;s.undo=before;save();render()}
-function revert(){if(!s?.undo)return;s=copy(s.undo);s.undo=null;save();render()}
-function history(){if(!s?.history?.length){$('history').innerHTML='<p class="empty">No bets recorded yet.</p>';return}let h='<table><thead><tr><th>Step / bet</th><th>Odds</th><th>Stake</th><th>Result</th><th>Bet profit</th><th>Step net</th><th></th></tr></thead><tbody>';s.history.forEach((g,i)=>g.bets.forEach((b,j)=>{let canUndo=i===s.history.length-1&&!!s.undo;h+=`<tr><td>${g.step} · ${b.label}</td><td>${Number(b.odds).toFixed(2)}</td><td>${money(b.stake)}</td><td class="${g.result}">${g.result.toUpperCase()}</td><td class="green">+${money(b.profit)}</td><td>${j===0?(g.result==='won'?'+':'')+money(g.net):'—'}</td><td>${canUndo&&j===0?'<button class="btn secondary" style="min-height:32px;padding:5px 9px" id="revert">Revert</button>':''}</td></tr>`}));$('history').innerHTML=h+'</tbody></table>';if($('revert'))$('revert').onclick=revert}
-function render(){let active=!!s&&s.status==='active';$('setupCard').classList.toggle('hidden',!!s);$('active').classList.toggle('hidden',!active);$('complete').classList.toggle('hidden',!s||active);$('abandon').classList.toggle('hidden',!active);$('clear').classList.toggle('hidden',!s);if(!s){$('count').textContent='0 / 6 steps';$('history').innerHTML='<p class="empty">Your bets will appear here once a progression starts.</p>';return}$('count').textContent=s.history.length+' / 6 steps';if(active){$('stepTitle').textContent=`Step ${s.step} of 6`;$('modePill').textContent=s.mode==='double'?'Double mode':'Simple mode';$('targetStat').textContent=money(s.target1+(s.mode==='double'?s.target2:0));$('lossStat').textContent=money(s.losses);$('exposureStat').textContent=money(s.exposure+pendingBets().reduce((a,b)=>a+b.stake,0));$('simplePanel').classList.toggle('hidden',s.mode!=='simple');$('doublePanel').classList.toggle('hidden',s.mode!=='double');if(s.mode==='simple'){let p=s.pending?.bet,c=p||calcSimple();$('odds').value=p?String(p.odds).replace('.',','):($('odds').dataset.draft||'');$('odds').disabled=!!p;$('stake').textContent=c?money(c.stake):'—';$('gross').textContent=c?money(c.profit):'—';$('net').textContent=c?money(c.profit-s.losses):'—';$('makeSimple').disabled=!!p||!calcSimple();$('makeSimple').textContent=p?'Bet saved':'Make bet'}else{let p=s.pending,c1=p?.first||calcFirst(),c2=p?.second||calcSecond();$('odds1').value=p?.first?String(p.first.odds).replace('.',','):($('odds1').dataset.draft||'');$('odds1').disabled=!!p?.first;$('stake1').textContent=c1?money(c1.stake):'—';$('gross1').textContent=c1?money(c1.profit):'—';$('net1').textContent=c1?money(c1.profit-s.losses):'—';$('makeFirst').disabled=!!p?.first||!calcFirst();$('makeFirst').textContent=p?.first?'Initial bet saved':'Make initial bet';$('odds2').value=p?.second?String(p.second.odds).replace('.',','):($('odds2').dataset.draft||'');$('odds2').disabled=!p?.first||!!p?.second;$('stake2').textContent=c2?money(c2.stake):'—';$('gross2').textContent=c2?money(c2.profit):'—';$('net2').textContent=c2?money((p?.first?.profit||c1?.profit||0)+c2.profit-s.losses):'—';$('makeSecond').disabled=!p?.first||!!p?.second||!calcSecond();$('makeSecond').textContent=p?.second?'Intermediate bet saved':'Make intermediate bet'}let r=ready();$('lost').disabled=!r;$('won').disabled=!r;$('notice').textContent=s.mode==='double'?'Place the initial bet, then add the intermediate bet when odds increase. Both bets share one outcome and are settled together. The interval 2 target is additional to interval 1.':'Enter odds and tap Make bet to save it. Then mark it Won or Lost. Saved bets remain available after refreshing.'}else if(s.status==='won'){$('completeTitle').textContent='Progression won';$('completeText').textContent=`Step ${s.history.length} won. Net progression profit: ${money(s.finalProfit)}.`}else{$('completeTitle').textContent='Six steps exhausted';$('completeText').textContent=`All six steps were lost. Total progression loss: ${money(s.losses)}.`}history()}
-function updateSetup(){let d=document.querySelector('[name=mode]:checked').value==='double';$('target2Wrap').classList.toggle('hidden',!d);$('setupHint').textContent=d?'Interval 1 target is achieved by the initial bet. Interval 2 target is additional profit from the intermediate bet. Combined target is the sum of both.':'Simple mode targets this net profit after recovering previous progression losses.'}
-function updateCalc(){if(!s||s.status!=='active')return;if(s.mode==='simple'){let c=s.pending?.bet||calcSimple();$('stake').textContent=c?money(c.stake):'—';$('gross').textContent=c?money(c.profit):'—';$('net').textContent=c?money(c.profit-s.losses):'—';$('makeSimple').disabled=!!s.pending||!calcSimple()}else{let a=s.pending?.first||calcFirst(),b=s.pending?.second||calcSecond();$('stake1').textContent=a?money(a.stake):'—';$('gross1').textContent=a?money(a.profit):'—';$('net1').textContent=a?money(a.profit-s.losses):'—';$('makeFirst').disabled=!!s.pending?.first||!calcFirst();$('stake2').textContent=b?money(b.stake):'—';$('gross2').textContent=b?money(b.profit):'—';$('net2').textContent=b?money((s.pending?.first?.profit||a?.profit||0)+b.profit-s.losses):'—';$('makeSecond').disabled=!s.pending?.first||!!s.pending?.second||!calcSecond()}}
-$('start').onclick=start;$('restart').onclick=()=>{s=null;save();$('target1').value='10';$('target2').value='10';document.querySelector('[name=mode][value=simple]').checked=true;updateSetup();render();window.scrollTo({top:0,behavior:'smooth'})};document.querySelectorAll('[name=mode]').forEach(x=>x.onchange=updateSetup);$('makeSimple').onclick=makeSimple;$('makeFirst').onclick=makeFirst;$('makeSecond').onclick=makeSecond;['odds','odds1','odds2'].forEach(id=>$(id).addEventListener('input',()=>{$(id).dataset.draft=$(id).value;updateCalc()}));$('lost').onclick=()=>settle('lost');$('won').onclick=()=>settle('won');$('abandon').onclick=()=>$('modal').classList.remove('hidden');$('cancel').onclick=()=>$('modal').classList.add('hidden');$('confirm').onclick=()=>{s=null;save();$('modal').classList.add('hidden');render()};$('clear').onclick=()=>{if(confirm('Delete all saved progression data from this browser?')){s=null;localStorage.removeItem(KEY);render()}};
-load();if(s){$('target1').value=String(s.target1??s.target??10).replace('.',',');$('target2').value=String(s.target2||10).replace('.',',')}updateSetup();render();
+function load(){
+ try{
+  let raw=localStorage.getItem(KEY);if(!raw)return;
+  let x=JSON.parse(raw);if(!x)return;
+  // Preserve earlier Simple progressions when upgrading.
+  if(!x.mode){x.mode='simple';x.target1=Number(x.target)||10;x.target2=0;x.loss1=Number(x.losses)||0;x.loss2=0;x.exposure=Number(x.exposure)||0;x.history=(x.history||[]).map(h=>({step:h.step,bets:[{label:'Bet 1',odds:h.odds,stake:h.stake,profit:Number(h.stake)*(Number(h.odds)-1)}],result:h.result,net:h.net,stake1:h.stake,stake2:0}));x.pending=x.pending?{bet1:{odds:x.pending.odds,stake:x.pending.stake,profit:x.pending.betProfit}}:null;x.undo=null;}
+  if(x.mode==='double'&&x.loss1===undefined){x.loss1=Number(x.losses)||0;x.loss2=0;}
+  s=x;
+ }catch(e){s=null}
+}
+function start(){
+ let mode=document.querySelector('input[name=mode]:checked').value;
+ let t1=parse($('target1').value),t2=mode==='double'?parse($('target2').value):0;
+ if(t1===null){alert('Enter a valid target profit greater than zero.');return}
+ if(mode==='double'&&t2===null){alert('Enter a valid additional target profit greater than zero.');return}
+ s={mode,target1:t1,target2:t2,step:1,loss1:0,loss2:0,exposure:0,history:[],pending:null,status:'active',undo:null,inputs:{simple:'',odds1:'',odds2:''}};
+ save();render();
+}
+function calc1(){
+ if(!s||s.status!=='active'||s.pending?.bet1)return null;
+ let o=odds(s.mode==='simple'?$('simpleOdds').value:$('odds1').value);if(o===null)return null;
+ let stake=ceilCent(((s.mode==='simple'?s.loss1:s.loss1)+s.target1)/(o-1));
+ return {odds:o,stake,profit:stake*(o-1)};
+}
+function calc2(){
+ if(!s||s.mode!=='double'||s.status!=='active'||s.pending?.bet2)return null;
+ let o=odds($('odds2').value);if(o===null)return null;
+ let stake=ceilCent((s.loss2+s.target2)/(o-1));
+ return {odds:o,stake,profit:stake*(o-1)};
+}
+function make1(){
+ let c=calc1();if(!c)return;
+ if(s.mode==='simple')s.pending={bet1:c};else s.pending={...(s.pending||{}),bet1:c};
+ s.inputs.odds1=s.mode==='double'?$('odds1').value:s.inputs.odds1;
+ s.inputs.simple=s.mode==='simple'?'':s.inputs.simple;
+ save();render();
+}
+function make2(){let c=calc2();if(!c)return;s.pending={...(s.pending||{}),bet2:c};s.inputs.odds2='';save();render()}
+function placed(){return !!s?.pending?.bet1&&(s.mode==='simple'||!!s.pending.bet2)}
+function settle(result){
+ if(!placed())return;
+ let previous=clone(s);previous.undo=null;
+ let b1=s.pending.bet1,b2=s.mode==='double'?s.pending.bet2:null;
+ let st1=b1.stake,st2=b2?b2.stake:0;
+ let pr1=b1.profit,pr2=b2?b2.profit:0;
+ let stepNet=result==='won'?(pr1-s.loss1)+(pr2-s.loss2):-(st1+st2);
+ s.exposure+=st1+st2;
+ s.history.push({step:s.step,result,bet1:clone(b1),bet2:b2?clone(b2):null,net:stepNet,stakeTotal:st1+st2});
+ if(result==='lost'){
+  s.loss1+=st1;if(s.mode==='double')s.loss2+=st2;
+  if(s.step===6){s.status='failed';s.finalProfit=-(s.loss1+s.loss2)}else s.step++;
+ }else{s.status='won';s.finalProfit=stepNet}
+ s.pending=null;s.undo=previous;s.inputs={simple:'',odds1:'',odds2:''};save();render();
+}
+function revert(){if(!s?.undo)return;s=clone(s.undo);s.undo=null;save();render()}
+function updateSetup(){
+ let mode=document.querySelector('input[name=mode]:checked').value;
+ $('target2box').classList.toggle('hidden',mode!=='double');
+ $('setupHint').textContent=mode==='double'?'Each target belongs to its own independent progression. Both progressions advance together; the combined target is the sum of the two targets.':'The target is net profit after recovering previous losses.';
+}
+function refresh(){
+ if(!s||s.status!=='active')return;
+ if(s.mode==='simple'){
+  let c=s.pending?.bet1||calc1();$('simpleStake').textContent=c?fmt(c.stake):'—';$('simpleProfit').textContent=c?fmt(c.profit):'—';$('simpleNet').textContent=c?fmt(c.profit-s.loss1):'—';$('makeSimple').disabled=!!s.pending?.bet1||!calc1();
+ }else{
+  let a=s.pending?.bet1||calc1(),b=s.pending?.bet2||calc2();
+  $('loss1').textContent=fmt(s.loss1);$('loss2').textContent=fmt(s.loss2);
+  $('stake1').textContent=a?fmt(a.stake):'—';$('profit1').textContent=a?fmt(a.profit):'—';$('net1').textContent=a?fmt(a.profit-s.loss1):'—';$('make1').disabled=!!s.pending?.bet1||!calc1();
+  $('stake2').textContent=b?fmt(b.stake):'—';$('profit2').textContent=b?fmt(b.profit):'—';$('net2').textContent=b?fmt(b.profit-s.loss2):'—';$('make2').disabled=!!s.pending?.bet2||!calc2();
+ }
+ $('exposureStat').textContent=fmt(s.exposure+Object.values(s.pending||{}).reduce((a,b)=>a+(b?.stake||0),0));
+ $('lost').disabled=!placed();$('won').disabled=!placed();
+}
+function renderHistory(){
+ if(!s?.history?.length){$('history').innerHTML='<p class="empty">No bets recorded yet.</p>';return}
+ let h='<table><thead><tr><th>Step / bet</th><th>Odds</th><th>Stake</th><th>Result</th><th>Bet profit</th><th>Step net</th><th></th></tr></thead><tbody>';
+ s.history.forEach((g,i)=>{
+  let rows=[{label:'Bet 1',...(g.bet1||{})}];if(g.bet2)rows.push({label:'Intermediate',...g.bet2});
+  rows.forEach((b,j)=>{
+   let last=i===s.history.length-1&&!!s.undo;
+   h+=`<tr><td>${g.step} · ${b.label}</td><td>${fmt(b.odds)}</td><td>${fmt(b.stake)}</td><td class="status ${g.result}">${g.result.toUpperCase()}</td><td class="green">+${fmt(b.profit)}</td><td>${j===0?(g.net>=0?'+':'')+fmt(g.net):'—'}</td><td>${last&&j===0?'<button class="btn secondary" id="revert" style="padding:6px 9px;min-height:32px">Revert</button>':''}</td></tr>`;
+  });
+ });
+ h+='</tbody></table>';$('history').innerHTML=h;let r=$('revert');if(r)r.onclick=revert;
+}
+function render(){
+ let active=!!s&&s.status==='active';
+ $('setup').classList.toggle('hidden',!!s);$('active').classList.toggle('hidden',!active);$('complete').classList.toggle('hidden',!s||active);
+ $('abandon').classList.toggle('hidden',!active);$('clear').classList.toggle('hidden',!s);
+ if(!s){$('historyCount').textContent='0 / 6 steps';$('history').innerHTML='<p class="empty">Your bets will appear here once a progression starts.</p>';return}
+ $('historyCount').textContent=s.history.length+' / 6 steps';
+ if(active){
+  $('stepTitle').textContent=`Step ${s.step} of 6`;$('modePill').textContent=s.mode==='double'?'Double · two progressions':'Simple';
+  $('targetStat').textContent=fmt(s.target1+(s.mode==='double'?s.target2:0));$('lossStat').textContent=fmt(s.loss1+s.loss2);
+  $('simplePanel').classList.toggle('hidden',s.mode!=='simple');$('doublePanel').classList.toggle('hidden',s.mode!=='double');
+  if(s.mode==='simple'){
+   $('simpleOdds').value=s.pending?.bet1?String(s.pending.bet1.odds).replace('.',','):(s.inputs?.simple||'');$('simpleOdds').disabled=!!s.pending?.bet1;
+   $('makeSimple').textContent=s.pending?.bet1?'Bet saved':'Make bet';
+  }else{
+   $('odds1').value=s.pending?.bet1?String(s.pending.bet1.odds).replace('.',','):(s.inputs?.odds1||'');$('odds1').disabled=!!s.pending?.bet1;
+   $('odds2').value=s.pending?.bet2?String(s.pending.bet2.odds).replace('.',','):(s.inputs?.odds2||'');$('odds2').disabled=!!s.pending?.bet2;
+   $('make1').textContent=s.pending?.bet1?'Bet 1 saved':'Make bet 1';$('make2').textContent=s.pending?.bet2?'Intermediate bet saved':'Make intermediate bet';
+  }
+  refresh();
+ }else{
+  $('completeTitle').textContent=s.status==='won'?'Progression won':'Six steps exhausted';
+  $('completeText').textContent=s.status==='won'?`Both bet progressions won at step ${s.history.length}. Combined net profit: ${fmt(s.finalProfit)}.`:`All six steps were lost. Combined progression loss: ${fmt(s.loss1+s.loss2)}.`;
+ }
+ renderHistory();
+}
+function persistInput(which,value){
+ if(!s||s.status!=='active')return;
+ if(!s.inputs)s.inputs={simple:'',odds1:'',odds2:''};
+ s.inputs[which]=value;save();refresh();
+}
+$('start').onclick=start;
+document.querySelectorAll('input[name=mode]').forEach(x=>x.addEventListener('change',updateSetup));
+$('simpleOdds').addEventListener('input',e=>persistInput('simple',e.target.value));
+$('odds1').addEventListener('input',e=>persistInput('odds1',e.target.value));
+$('odds2').addEventListener('input',e=>persistInput('odds2',e.target.value));
+$('makeSimple').onclick=make1;$('make1').onclick=make1;$('make2').onclick=make2;
+$('won').onclick=()=>settle('won');$('lost').onclick=()=>settle('lost');
+$('new').onclick=()=>{s=null;save();$('target1').value='10';$('target2').value='10';document.querySelector('input[name=mode][value=simple]').checked=true;updateSetup();render();window.scrollTo({top:0,behavior:'smooth'})};
+$('abandon').onclick=()=>{if(confirm('Abandon this progression and clear its history?')){s=null;save();render()}};
+$('clear').onclick=()=>{if(confirm('Delete all saved progression data from this browser?')){s=null;localStorage.removeItem(KEY);render()}};
+load();
+if(s){$('target1').value=String(s.target1||10).replace('.',',');$('target2').value=String(s.target2||10).replace('.',',');}
+updateSetup();render();
 })();
 </script></body></html>
