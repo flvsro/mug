@@ -73,7 +73,7 @@ const KEY='goal-interval-progression-v5', $=id=>document.getElementById(id);
 const fmt=n=>Number(n).toFixed(2), copy=o=>JSON.parse(JSON.stringify(o));
 const parse=v=>{let x=String(v??'').trim().replace(',','.');if(!/^\d+(\.\d+)?$/.test(x))return null;let n=Number(x);return Number.isFinite(n)&&n>0?n:null};
 const odds=v=>{let n=parse(v);return n!==null&&n>1?n:null};
-const cents=n=>Math.ceil((n-1e-10)*100)/100;
+const cents=n=>Math.floor(n+0.5); // Round calculated stakes to the nearest whole unit; .50 rounds up.
 let s=null;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
 function start(){
