@@ -2,182 +2,52 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111827"><title>Goal Interval Progression Tracker</title>
+<meta name="theme-color" content="#111827"><title>Simple Betting Progression Tracker</title>
 <style>
 :root{color-scheme:dark;--panel:#151d31;--line:#2d3a56;--text:#f3f6fc;--muted:#aab6ca;--blue:#8ab4ff;--green:#40d6a0;--red:#ff7d87}
-*{box-sizing:border-box}body{margin:0;padding:18px 12px 35px;background:linear-gradient(180deg,#111a2d,#0b1020 360px);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.wrap{max-width:760px;margin:auto}h1{font-size:clamp(25px,6vw,34px);margin:4px 0 6px}.sub{color:var(--muted);margin:0 0 18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}.title{font-size:17px;margin:0 0 13px}.grid,.mode,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field label{display:block;color:var(--muted);font-size:13px;margin:0 0 6px}.field input{width:100%;padding:12px;background:#0d1527;color:var(--text);border:1px solid #3a4968;border-radius:10px;font:inherit;font-size:17px}.field input:disabled{opacity:.65}.mode label,.stat,.bet,.calc{background:#0d1527;border:1px solid var(--line);border-radius:11px;padding:12px}.mode label{cursor:pointer}.mode input{accent-color:var(--blue)}.mode strong,.mode small{display:block}.mode small,.hint,.notice{color:var(--muted);font-size:12px}.hint,.notice{margin:8px 0 0}.btn{border:0;border-radius:10px;padding:11px 14px;min-height:44px;font:700 14px system-ui;cursor:pointer}.btn:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--blue);color:#071326}.secondary{background:#2a3854;color:var(--text);border:1px solid #405170}.good{background:#174b40;color:#a9ffdf;border:1px solid #287a65}.bad{background:#512b37;color:#ffd3d7;border:1px solid #854653}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:20px;margin-top:3px;font-variant-numeric:tabular-nums}.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.pill{font-size:12px;padding:5px 9px;border-radius:99px;background:#243653;color:#c8dcff}.bet{margin-top:11px}.bet h3{font-size:15px;margin:0 0 10px}.calc{margin-top:10px;padding:10px}.calcrow{display:flex;justify-content:space-between;gap:8px;padding:4px 0;color:var(--muted);font-size:13px}.calcrow strong{color:var(--text);font-variant-numeric:tabular-nums;text-align:right}.calcrow.total{border-top:1px solid var(--line);padding-top:8px;margin-top:5px}.green{color:var(--green)}.outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.outcomes .btn{padding:10px 8px}.callout{margin-top:12px;padding:10px;background:#0d1527;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;color:var(--muted);font-size:13px}.hidden{display:none!important}.tablewrap{overflow-x:auto}table{width:100%;min-width:600px;border-collapse:collapse;font-size:13px}th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:11px}.won{color:var(--green);font-weight:700}.lost{color:var(--red);font-weight:700}.empty,.foot{color:var(--muted);font-size:13px}.foot{text-align:center;margin-top:18px;font-size:12px}
-@media(max-width:520px){.card{padding:13px}.grid,.mode{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.outcomes{grid-template-columns:1fr}.actions .btn{flex:1}}
+*{box-sizing:border-box}body{margin:0;padding:18px 12px 35px;background:linear-gradient(180deg,#111a2d,#0b1020 360px);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.wrap{max-width:720px;margin:auto}h1{font-size:clamp(25px,6vw,34px);margin:4px 0 6px}.sub{color:var(--muted);margin:0 0 18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}.title{font-size:17px;margin:0 0 13px}.grid,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field label{display:block;color:var(--muted);font-size:13px;margin:0 0 6px}.field input{width:100%;padding:12px;background:#0d1527;color:var(--text);border:1px solid #3a4968;border-radius:10px;font:inherit;font-size:17px}.field input:disabled{opacity:.65}.hint,.notice{color:var(--muted);font-size:12px;margin:8px 0 0}.btn{border:0;border-radius:10px;padding:11px 14px;min-height:44px;font:700 14px system-ui;cursor:pointer}.btn:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--blue);color:#071326}.secondary{background:#2a3854;color:var(--text);border:1px solid #405170}.good{background:#174b40;color:#a9ffdf;border:1px solid #287a65}.bad{background:#512b37;color:#ffd3d7;border:1px solid #854653}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px}.stat{background:#0d1527;border:1px solid var(--line);border-radius:11px;padding:12px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:20px;margin-top:3px;font-variant-numeric:tabular-nums}.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.pill{font-size:12px;padding:5px 9px;border-radius:99px;background:#243653;color:#c8dcff}.bet{background:#0d1527;border:1px solid var(--line);border-radius:11px;padding:12px;margin-top:11px}.calc{margin-top:10px;padding:10px;background:#0d1527;border:1px solid var(--line);border-radius:11px}.calcrow{display:flex;justify-content:space-between;gap:8px;padding:4px 0;color:var(--muted);font-size:13px}.calcrow strong{color:var(--text);font-variant-numeric:tabular-nums;text-align:right}.calcrow.total{border-top:1px solid var(--line);padding-top:8px;margin-top:5px}.green{color:var(--green)}.outcomes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.callout{margin-top:12px;padding:10px;background:#0d1527;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;color:var(--muted);font-size:13px}.hidden{display:none!important}.tablewrap{overflow-x:auto}table{width:100%;min-width:520px;border-collapse:collapse;font-size:13px}th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:11px}.won{color:var(--green);font-weight:700}.lost{color:var(--red);font-weight:700}.empty,.foot{color:var(--muted);font-size:13px}.foot{text-align:center;margin-top:18px;font-size:12px}
+@media(max-width:520px){.card{padding:13px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.outcomes{grid-template-columns:1fr}.actions .btn{flex:1}}
 </style></head>
 <body><main class="wrap">
-<h1>Goal Interval Progression Tracker</h1><p class="sub">Six 10-minute intervals · optional midpoint bets · automatic loss recovery</p>
-
-<section class="card" id="setup">
-<h2 class="title">Start a new progression</h2>
-<div class="mode">
-<label><input type="radio" name="mode" value="simple"> <strong>Simple</strong><small>Main bet only, one target.</small></label>
-<label><input type="radio" name="mode" value="double" checked> <strong>Double</strong><small>Main bet plus optional midpoint bet.</small></label>
-</div><div style="height:12px"></div>
-<div class="grid">
-<div class="field"><label for="targetMain">Main target profit</label><input id="targetMain" inputmode="decimal" value="25"></div>
-<div class="field" id="extraBox"><label for="targetExtra">Additional midpoint target</label><input id="targetExtra" inputmode="decimal" value="10"></div>
-</div>
-<p class="hint" id="setupHint">The main stake recovers all previous losses (main + midpoint) and targets the main profit. The midpoint stake targets additional profit only; a lost midpoint stake is included in the next main bet's recovery.</p>
-<div class="actions"><button class="btn primary" id="startBtn">Start progression</button></div>
+<h1>Simple Betting Progression Tracker</h1><p class="sub">One bet per step · target profit for the first six steps · recovery-only after step six</p>
+<section class="card" id="setup"><h2 class="title">Start a new progression</h2>
+<div class="field"><label for="target">Target profit for steps 1–6</label><input id="target" inputmode="decimal" value="25" placeholder="e.g. 25"></div>
+<p class="hint">For steps 1–6, the stake aims to recover all previous losses and achieve this target. From step 7 onward, the target becomes zero and the stake aims only to recover the accumulated losses.</p>
+<div class="actions"><button class="btn primary" id="startBtn">Start progression</button></div></section>
+<section class="card hidden" id="active"><div class="head"><h2 class="title" id="stepTitle" style="margin:0">Step 1</h2><span class="pill" id="phasePill">Target phase · 1 of 6</span></div>
+<div class="stats"><div class="stat"><small>Current target</small><strong id="targetStat">25.00</strong></div><div class="stat"><small>Accumulated losses</small><strong id="lossStat">0.00</strong></div><div class="stat"><small>Total stake exposure</small><strong id="exposureStat">0.00</strong></div></div>
+<div class="bet"><h3 style="margin:0 0 10px;font-size:15px">Current bet</h3><div class="field"><label for="odds">Available odds</label><input id="odds" inputmode="decimal" placeholder="e.g. 3,25"></div>
+<div class="calc"><div class="calcrow"><span>Losses to recover</span><strong id="lossToRecover">0.00</strong></div><div class="calcrow"><span>Target profit</span><strong id="targetCalc">25.00</strong></div><div class="calcrow"><span>Calculated stake (rounded to whole unit)</span><strong id="stake">—</strong></div><div class="calcrow"><span>Profit if won</span><strong id="profit">—</strong></div><div class="calcrow total"><span>Net progression result if won</span><strong class="green" id="net">—</strong></div></div>
+<div class="actions"><button class="btn primary" id="makeBet" disabled>Save bet</button></div></div>
+<div class="callout" id="statusMsg">Enter the available odds and save the calculated bet. Then record WON or LOST.</div>
+<div class="outcomes"><button class="btn good" id="wonBtn" disabled>WON</button><button class="btn bad" id="lostBtn" disabled>LOST</button></div>
+<p class="notice">A saved bet is not settled until you select WON or LOST. A win ends the progression. A loss is added to accumulated losses and advances to the next step.</p>
 </section>
-
-<section class="card hidden" id="active">
-<div class="head"><h2 class="title" id="stepTitle" style="margin:0">Interval 1</h2><span class="pill" id="modePill">Double</span></div>
-<div class="stats">
-<div class="stat"><small>Main target</small><strong id="targetStat">25.00</strong></div>
-<div class="stat"><small>Previous losses</small><strong id="lossStat">0.00</strong></div>
-<div class="stat"><small>Total stake exposure</small><strong id="exposureStat">0.00</strong></div>
-</div>
-<div class="bet">
-<h3>Main bet · at interval start</h3>
-<div class="field"><label for="mainOdds">Available main odds</label><input id="mainOdds" inputmode="decimal" placeholder="e.g. 3,25"></div>
-<div class="calc">
-<div class="calcrow"><span>All previous losses to recover</span><strong id="mainLoss">0.00</strong></div>
-<div class="calcrow"><span>Required stake</span><strong id="mainStake">—</strong></div>
-<div class="calcrow"><span>Profit if won</span><strong id="mainGross">—</strong></div>
-<div class="calcrow total"><span>Net main progression profit if won</span><strong class="green" id="mainNet">—</strong></div>
-</div><div class="actions"><button class="btn primary" id="makeMain" disabled>Make main bet</button></div>
-</div>
-<div class="bet" id="midSection">
-<h3>Midpoint bet · at X:05:00</h3>
-<div class="field"><label for="midOdds">Available midpoint odds</label><input id="midOdds" inputmode="decimal" placeholder="e.g. 5,20"></div>
-<div class="calc">
-<div class="calcrow"><span>Additional profit target</span><strong id="midTarget">10.00</strong></div>
-<div class="calcrow"><span>Required stake</span><strong id="midStake">—</strong></div>
-<div class="calcrow"><span>Profit if won</span><strong id="midGross">—</strong></div>
-<div class="calcrow total"><span>Additional net profit if won</span><strong class="green" id="midNet">—</strong></div>
-</div><div class="actions"><button class="btn primary" id="makeMid" disabled>Make midpoint bet</button></div>
-<p class="hint">Only place this bet if no goal has been scored by the midpoint. It targets the additional profit only; it does not recover previous losses.</p>
-</div>
-<div class="callout" id="statusMsg">Save the main bet first. At the midpoint, optionally save the additional bet. Then record the goal timing or mark the interval as no goal.</div>
-<div class="outcomes">
-<button class="btn good" id="goalEarly" disabled>Goal before midpoint</button>
-<button class="btn good" id="goalLate" disabled>Goal after midpoint</button>
-<button class="btn bad" id="noGoal" disabled>No goal by interval end</button>
-</div>
-<p class="notice">A goal before midpoint wins the main bet only. A goal after midpoint wins the main bet and any saved midpoint bet. No goal loses all bets placed in that interval.</p>
-</section>
-
 <section class="card hidden" id="complete"><h2 class="title" id="completeTitle">Progression complete</h2><p id="completeText" class="empty"></p><div class="actions"><button class="btn primary" id="newBtn">Start new progression</button></div></section>
-<section class="card"><div class="head"><h2 class="title" style="margin:0">Bet history</h2><span class="pill" id="historyCount">0 / 6</span></div><div class="tablewrap" id="history"><p class="empty">Your bets will appear here once a progression starts.</p></div></section>
+<section class="card"><div class="head"><h2 class="title" style="margin:0">Bet history</h2><span class="pill" id="historyCount">0 bets</span></div><div class="tablewrap" id="history"><p class="empty">Your bets will appear here once a progression starts.</p></div></section>
 <div class="actions"><button class="btn secondary hidden" id="abandonBtn">Abandon progression</button><button class="btn secondary hidden" id="clearBtn">Clear saved data</button></div>
-<p class="foot">Tracking tool only. It does not place bets or guarantee outcomes. Progressions can accumulate substantial losses.</p>
+<p class="foot">Tracking tool only. It does not place bets or guarantee outcomes. Loss-recovery progressions can accumulate substantial losses.</p>
 </main>
 <script>
 (()=>{
-const KEY='goal-interval-progression-v5', $=id=>document.getElementById(id);
-const fmt=n=>Number(n).toFixed(2), copy=o=>JSON.parse(JSON.stringify(o));
+const KEY='simple-betting-progression-v6',$=id=>document.getElementById(id);
+const fmt=n=>Number(n).toFixed(2),copy=o=>JSON.parse(JSON.stringify(o));
 const parse=v=>{let x=String(v??'').trim().replace(',','.');if(!/^\d+(\.\d+)?$/.test(x))return null;let n=Number(x);return Number.isFinite(n)&&n>0?n:null};
-const odds=v=>{let n=parse(v);return n!==null&&n>1?n:null};
-const cents=n=>Math.floor(n+0.5); // Round calculated stakes to the nearest whole unit; .50 rounds up.
+const validOdds=v=>{let n=parse(v);return n!==null&&n>1?n:null};
+const roundStake=n=>Math.floor(n+0.5);
 let s=null;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
-function start(){
- let mode=document.querySelector('input[name=mode]:checked').value, main=parse($('targetMain').value), extra=mode==='double'?parse($('targetExtra').value):0;
- if(main===null){alert('Enter a valid main target greater than zero.');return}
- if(mode==='double'&&extra===null){alert('Enter a valid midpoint target greater than zero.');return}
- s={mode,mainTarget:main,extraTarget:extra,step:1,losses:0,exposure:0,history:[],pending:null,status:'active',undo:null,inputs:{main:'',mid:''}};
- save();render();
-}
-function calcMain(){
- if(!s||s.status!=='active'||s.pending?.main)return null;
- let o=odds($('mainOdds').value);if(o===null)return null;
- let stake=cents((s.losses+s.mainTarget)/(o-1));return {odds:o,stake,profit:stake*(o-1)};
-}
-function calcMid(){
- if(!s||s.mode!=='double'||!s.pending?.main||s.pending?.mid)return null;
- let o=odds($('midOdds').value);if(o===null)return null;
- // A: this stake targets the additional profit only, not prior losses.
- let stake=cents(s.extraTarget/(o-1));return {odds:o,stake,profit:stake*(o-1)};
-}
-function makeMain(){let b=calcMain();if(!b)return;s.pending={main:b};s.inputs.main='';save();render()}
-function makeMid(){let b=calcMid();if(!b)return;s.pending.mid=b;s.inputs.mid='';save();render()}
-function totalExposure(){return s.exposure+(s.pending?.main?.stake||0)+(s.pending?.mid?.stake||0)}
-function settle(outcome){
- if(!s?.pending?.main)return;
- let before=copy(s);before.undo=null;
- let main=s.pending.main, mid=s.pending.mid||null;
- let lostNow=0, wonProfit=0, stakeNow=main.stake+(mid?.stake||0);
- if(outcome==='noGoal'){lostNow=stakeNow;s.losses+=lostNow;}
- else{
-   wonProfit=main.profit;
-   if(outcome==='goalLate'&&mid)wonProfit+=mid.profit;
-   s.status='won';s.finalProfit=wonProfit-before.losses;
-   s.goalTiming=outcome;
- }
- s.exposure+=stakeNow;
- s.history.push({step:s.step,main:copy(main),mid:mid?copy(mid):null,outcome,lossesBefore:before.losses,stakeTotal:stakeNow,net:outcome==='noGoal'?-lostNow:s.finalProfit});
- if(outcome==='noGoal'){
-   if(s.step===6){s.status='failed';s.finalProfit=-s.losses;}
-   else s.step++;
- }
- s.pending=null;s.undo=before;s.inputs={main:'',mid:''};save();render();
-}
+function start(){let target=parse($('target').value);if(target===null){alert('Enter a valid target profit greater than zero.');return} s={target,step:1,losses:0,exposure:0,history:[],pending:null,status:'active',undo:null,oddsInput:''};save();render()}
+function currentTarget(){return s.step<=6?s.target:0}
+function calculate(){if(!s||s.status!=='active'||s.pending)return null;let o=validOdds($('odds').value);if(o===null)return null;let t=currentTarget();let stake=roundStake((s.losses+t)/(o-1));return {odds:o,stake,profit:stake*(o-1)}}
+function makeBet(){let b=calculate();if(!b)return;s.pending=b;s.oddsInput='';save();render()}
+function settle(result){if(!s?.pending)return;let before=copy(s);before.undo=null;let bet=s.pending;s.exposure+=bet.stake;s.history.push({step:s.step,bet:copy(bet),result,lossesBefore:before.losses,net:result==='WON'?bet.profit-before.losses: -bet.stake});if(result==='LOST'){s.losses+=bet.stake;s.step++}else{s.status='won';s.finalNet=bet.profit-before.losses;s.winningStep=s.step} s.pending=null;s.undo=before;s.oddsInput='';save();render()}
 function revert(){if(!s?.undo)return;s=copy(s.undo);s.undo=null;save();render()}
-function intervalText(n){let a=(n-1)*10,b=n*10;return `${String(a).padStart(2,'0')}:00–${String(b).padStart(2,'0')}:00`}
-function refresh(){
- if(!s||s.status!=='active')return;
- let a=s.pending?.main||calcMain(), b=s.pending?.mid||calcMid();
- $('mainLoss').textContent=fmt(s.losses);$('mainStake').textContent=a?fmt(a.stake):'—';$('mainGross').textContent=a?fmt(a.profit):'—';$('mainNet').textContent=a?fmt(a.profit-s.losses):'—';
- $('makeMain').disabled=!!s.pending?.main||!calcMain();$('makeMain').textContent=s.pending?.main?'Main bet saved':'Make main bet';
- $('midTarget').textContent=fmt(s.extraTarget||0);$('midStake').textContent=b?fmt(b.stake):'—';$('midGross').textContent=b?fmt(b.profit):'—';$('midNet').textContent=b?fmt(b.profit):'—';
- $('makeMid').disabled=s.mode!=='double'||!s.pending?.main||!!s.pending?.mid||!calcMid();$('makeMid').textContent=s.pending?.mid?'Midpoint bet saved':'Make midpoint bet';
- $('mainOdds').disabled=!!s.pending?.main;$('midOdds').disabled=s.mode!=='double'||!s.pending?.main||!!s.pending?.mid;
- $('goalEarly').disabled=!s.pending?.main;$('goalLate').disabled=!s.pending?.main;$('noGoal').disabled=!s.pending?.main;
- $('exposureStat').textContent=fmt(totalExposure());
-}
-function renderHistory(){
- if(!s?.history?.length){$('history').innerHTML='<p class="empty">No bets recorded yet.</p>';return}
- let out='<table><thead><tr><th>Interval</th><th>Bet</th><th>Odds</th><th>Stake</th><th>Result</th><th>Bet profit</th><th></th></tr></thead><tbody>';
- s.history.forEach((g,i)=>{
-  let rows=[{name:'Main',bet:g.main,result:g.outcome==='noGoal'?'LOST':'WON'}];
-  if(g.mid)rows.push({name:'Midpoint',bet:g.mid,result:g.outcome==='noGoal'?'LOST':g.outcome==='goalLate'?'WON':'VOID'}); 
-  rows.forEach((r,j)=>{
-   let last=i===s.history.length-1&&!!s.undo;
-   out+=`<tr><td>${g.step} · ${intervalText(g.step)}</td><td>${r.name}</td><td>${fmt(r.bet.odds)}</td><td>${fmt(r.bet.stake)}</td><td class="${r.result==='WON'?'won':r.result==='LOST'?'lost':''}">${r.result}</td><td>${fmt(r.bet.profit)}</td><td>${last&&j===0?'<button class="btn secondary" id="revertBtn" style="padding:5px 9px;min-height:32px">Revert</button>':''}</td></tr>`;
-  });
- });
- out+='</tbody></table>';$('history').innerHTML=out;let r=$('revertBtn');if(r)r.onclick=revert;
-}
-function render(){
- let active=!!s&&s.status==='active';
- $('setup').classList.toggle('hidden',!!s);$('active').classList.toggle('hidden',!active);$('complete').classList.toggle('hidden',!s||active);
- $('abandonBtn').classList.toggle('hidden',!active);$('clearBtn').classList.toggle('hidden',!s);
- if(!s){$('historyCount').textContent='0 / 6';$('history').innerHTML='<p class="empty">Your bets will appear here once a progression starts.</p>';return}
- $('historyCount').textContent=s.history.length+' / 6';
- if(active){
-  $('stepTitle').textContent=`Interval ${s.step} · ${intervalText(s.step)}`;$('modePill').textContent=s.mode==='double'?'Main + optional midpoint':'Simple · main only';
-  $('targetStat').textContent=fmt(s.mainTarget);$('lossStat').textContent=fmt(s.losses);
-  $('midSection').classList.toggle('hidden',s.mode!=='double');
-  $('mainOdds').value=s.pending?.main?String(s.pending.main.odds).replace('.',','):(s.inputs?.main||'');
-  $('midOdds').value=s.pending?.mid?String(s.pending.mid.odds).replace('.',','):(s.inputs?.mid||'');
-  $('statusMsg').textContent=!s.pending?.main?'Enter the main odds and save the main bet.':s.mode==='double'&&!s.pending?.mid?'Main bet saved. At X:05, if no goal has been scored, enter the available odds and optionally save the midpoint bet.':'Bets saved. Record whether the goal came before or after midpoint, or mark no goal at interval end.';
-  refresh();
- }else{
-  $('completeTitle').textContent=s.status==='won'?'Progression won':'Six intervals exhausted';
-  $('completeText').textContent=s.status==='won'?`Goal recorded. Main target: ${fmt(s.mainTarget)}. Additional midpoint profit: ${fmt(s.finalProfit-s.mainTarget)}. Total net progression profit: ${fmt(s.finalProfit)}.`:`No goal in six intervals. Total progression loss: ${fmt(s.losses)}.`;
- }
- renderHistory();
-}
-function setupMode(){
- let mode=document.querySelector('input[name=mode]:checked').value;
- $('extraBox').classList.toggle('hidden',mode!=='double');
- $('setupHint').textContent=mode==='double'?'The main stake recovers all previous losses (main + midpoint) and targets the main profit. The midpoint stake targets additional profit only; a lost midpoint stake is included in the next main bet recovery.':'The main bet recovers all previous main-bet losses and targets the main profit.';
-}
-function persist(k,v){if(!s||s.status!=='active')return;s.inputs[k]=v;save();refresh()}
-$('startBtn').onclick=start;
-document.querySelectorAll('input[name=mode]').forEach(x=>x.addEventListener('change',setupMode));
-$('mainOdds').addEventListener('input',e=>persist('main',e.target.value));$('midOdds').addEventListener('input',e=>persist('mid',e.target.value));
-$('makeMain').onclick=makeMain;$('makeMid').onclick=makeMid;
-$('goalEarly').onclick=()=>settle('goalEarly');$('goalLate').onclick=()=>settle('goalLate');$('noGoal').onclick=()=>settle('noGoal');
-$('newBtn').onclick=()=>{s=null;save();$('targetMain').value='25';$('targetExtra').value='10';document.querySelector('input[name=mode][value=double]').checked=true;setupMode();render();window.scrollTo({top:0,behavior:'smooth'})};
-$('abandonBtn').onclick=()=>{if(confirm('Abandon this progression and clear its history?')){s=null;save();render()}};
-$('clearBtn').onclick=()=>{if(confirm('Delete all saved progression data from this browser?')){s=null;localStorage.removeItem(KEY);render()}};
-try{let raw=localStorage.getItem(KEY);if(raw)s=JSON.parse(raw)}catch(e){s=null}
-setupMode();render();
+function exposure(){return s.exposure+(s.pending?.stake||0)}
+function renderHistory(){if(!s?.history?.length){$('history').innerHTML='<p class="empty">No bets recorded yet.</p>';return}let out='<table><thead><tr><th>Step</th><th>Phase</th><th>Odds</th><th>Stake</th><th>Result</th><th>Profit</th><th></th></tr></thead><tbody>';s.history.forEach((h,i)=>{let phase=h.step<=6?'Target':'Recovery';let last=i===s.history.length-1&&!!s.undo;out+=`<tr><td>${h.step}</td><td>${phase}</td><td>${fmt(h.bet.odds)}</td><td>${fmt(h.bet.stake)}</td><td class="${h.result==='WON'?'won':'lost'}">${h.result}</td><td>${fmt(h.result==='WON'?h.bet.profit:h.bet.stake*-1)}</td><td>${last?'<button class="btn secondary" id="revertBtn" style="padding:5px 9px;min-height:32px">Revert</button>':''}</td></tr>`});out+='</tbody></table>';$('history').innerHTML=out;let b=$('revertBtn');if(b)b.onclick=revert}
+function refresh(){if(!s||s.status!=='active')return;let b=s.pending||calculate(),t=currentTarget();$('targetStat').textContent=fmt(t);$('lossStat').textContent=fmt(s.losses);$('exposureStat').textContent=fmt(exposure());$('lossToRecover').textContent=fmt(s.losses);$('targetCalc').textContent=fmt(t);$('stake').textContent=b?fmt(b.stake):'—';$('profit').textContent=b?fmt(b.profit):'—';$('net').textContent=b?fmt(b.profit-s.losses):'—';$('makeBet').disabled=!!s.pending||!calculate();$('makeBet').textContent=s.pending?'Bet saved':'Save bet';$('odds').disabled=!!s.pending;$('wonBtn').disabled=!s.pending;$('lostBtn').disabled=!s.pending}
+function render(){let active=!!s&&s.status==='active';$('setup').classList.toggle('hidden',!!s);$('active').classList.toggle('hidden',!active);$('complete').classList.toggle('hidden',!s||active);$('abandonBtn').classList.toggle('hidden',!active);$('clearBtn').classList.toggle('hidden',!s);if(!s){$('historyCount').textContent='0 bets';$('history').innerHTML='<p class="empty">Your bets will appear here once a progression starts.</p>';return}$('historyCount').textContent=s.history.length+' bets';if(active){$('stepTitle').textContent=`Step ${s.step}`;$('phasePill').textContent=s.step<=6?`Target phase · ${s.step} of 6`:'Recovery phase · target 0';$('odds').value=s.pending?String(s.pending.odds).replace('.',','):(s.oddsInput||'');$('statusMsg').textContent=s.pending?`Bet saved at odds ${fmt(s.pending.odds)} for ${fmt(s.pending.stake)}. Record the result below.`:'Enter the available odds, save the calculated stake, then select WON or LOST.';refresh()}else{$('completeTitle').textContent='Progression recovered';$('completeText').textContent=`Bet won on step ${s.winningStep}. Net result for the full progression: ${fmt(s.finalNet)}. ${s.winningStep<=6?'The configured target was achieved.':'Accumulated losses were recovered after the six target steps.'}`;}renderHistory()}
+$('startBtn').onclick=start;$('odds').addEventListener('input',e=>{if(s&&s.status==='active'&&!s.pending){s.oddsInput=e.target.value;save();refresh()}});$('makeBet').onclick=makeBet;$('wonBtn').onclick=()=>settle('WON');$('lostBtn').onclick=()=>settle('LOST');$('newBtn').onclick=()=>{s=null;save();$('target').value='25';render();window.scrollTo({top:0,behavior:'smooth'})};$('abandonBtn').onclick=()=>{if(confirm('Abandon this progression and clear its history?')){s=null;save();render()}};$('clearBtn').onclick=()=>{if(confirm('Delete all saved progression data from this browser?')){s=null;localStorage.removeItem(KEY);render()}};
+try{let raw=localStorage.getItem(KEY);if(raw){let x=JSON.parse(raw);if(x&&x.target!==undefined&&x.step!==undefined&&x.history)s=x}}catch(e){s=null}render();
 })();
 </script></body></html>
